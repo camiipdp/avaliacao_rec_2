@@ -67,7 +67,19 @@ public class ControleFinanceiro {
                         // - Some 'valorDespesa' em 'totalDespesas'
                         // - Adicione na lista: historicoDespesas = historicoDespesas + " - " + nomeDespesa + ": R$ " + valorDespesa + "\n";
 
-          if 
+                             if (valorDespesa <= 0) {
+                        System.out.println("Erro: O valor da despesa é inválido.");
+}                        else if (valorDespesa > saldo)
+
+ {
+                      System.out.println("Erro: Saldo insuficiente para pagar esta despesa.");
+} else {
+                     saldo -= valorDespesa; // Mesmo que: saldo = saldo - valorDespesa;
+                     totalDespesas += valorDespesa; // Mesmo que: totalDespesas = totalDespesas + valorDespesa;
+                     historicoDespesas = historicoDespesas + " - " + nomeDespesa + ": R$ " + valorDespesa + "\n";
+                     System.out.println("Despesa registrada com sucesso!");
+     }
+
                     break;
 
                 case 3:
@@ -81,12 +93,14 @@ public class ControleFinanceiro {
                     // Arrume 3: Se 'valorMeta' <= 0, mostre erro.
                         // Senão, guarde 'valorMeta' na variável 'objetivoMeta' e mostre mensagem de sucesso.
 
-          if (ValorMeta <= 0) {
-             System.out.ptintln("o valor objetivo da meta deve ser maior que zero");
-}else {
-         
+                
+                       if (valorMeta <= 0) {
+                           System.out.println("Erro: O valor objetivo da meta deve ser maior que zero.");
+} else {
+                           objetivoMeta = valorMeta;
+                           System.out.println("Meta '" + nomeMeta + "' cadastrada com sucesso!");
+ }
 
-}
                     break;
 
                 case 4:
@@ -102,11 +116,38 @@ public class ControleFinanceiro {
                             // - Subtraia 'valorGuardar' do 'saldo'
                             // - Some 'valorGuardar' em 'guardadoMeta'
                             // - Verifique se 'guardadoMeta' >= 'objetivoMeta' para dar os parabéns ao usuário!
+               
+                             if (valorGuardar <= 0) {
+                                System.out.println("Erro: O valor para guardar deve ser maior que zero.");
+    }                             else if (valorGuardar > saldo) {
+                                System.out.println("Erro: Saldo insuficiente para guardar esse valor.");
+} else {
+                                 saldo -= valorGuardar; // Subtrai do saldo
+                                 guardadoMeta += valorGuardar; // Soma na meta
+                                 System.out.println("Valor guardado com sucesso!");
 
-                    }
+        // Verifica se atingiu ou ultrapassou o objetivo
+        if (guardadoMeta >= objetivoMeta) {
+            System.out.println("Parabéns! Você atingiu a sua meta '" + nomeMeta + "'!");
+        }
+    }
+}
+
+                    
                     break;
 
                 case 5: // Arrume 5: Calcule quanto falta para a meta e a porcentagem concluída:
+
+          if (objetivoMeta <= 0) {
+        System.out.println("Nenhuma meta definida ainda. Use a opção 3 para cadastrar uma.");
+} else {
+        double falta = objetivoMeta - guardadoMeta;
+        
+        // Se o usuário já guardou mais do que o objetivo, evita mostrar valor negativo
+
+                  if (falta < 0) {
+                      falta = 0;
+}
 
                     break;
                 case 6:                    
