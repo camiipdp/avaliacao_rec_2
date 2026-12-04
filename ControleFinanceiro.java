@@ -30,17 +30,24 @@ public class ControleFinanceiro {
             System.out.println("6 - Sair");
             System.out.print("Escolha uma opção: ");
             opcao = scanner.nextInt();
-            scanner.nextLine(); // Limpa o ENTER do teclado
-
+            scanner.nextLine(); 
             switch (opcao) {
                 case 1:
                     System.out.print("Valor da receita: R$ ");
                     double valorReceita = scanner.nextDouble();
-                    scanner.nextLine(); // Limpa o ENTER do teclado
+                    scanner.nextLine(); 
+                       
+                 if (Valor_Receita <=0) {
+                   System.out.println ("sem dinheiro");
 
-                    // Arrume 1: Verifique se 'valorReceita' é menor ou igual a zero.
-                        // Se for, mostre uma mensagem de erro.
-                        // Senão, some 'valorReceita' nas variáveis 'saldo' e 'totalReceitas' e avise que deu certo.
+}else{
+
+    Valor_Receita = saldo + totalReceita
+    System.out.print ("igual zero");
+
+
+
+}
 
                     break;
 
@@ -60,6 +67,7 @@ public class ControleFinanceiro {
                         // - Some 'valorDespesa' em 'totalDespesas'
                         // - Adicione na lista: historicoDespesas = historicoDespesas + " - " + nomeDespesa + ": R$ " + valorDespesa + "\n";
 
+          if 
                     break;
 
                 case 3:
@@ -73,6 +81,12 @@ public class ControleFinanceiro {
                     // Arrume 3: Se 'valorMeta' <= 0, mostre erro.
                         // Senão, guarde 'valorMeta' na variável 'objetivoMeta' e mostre mensagem de sucesso.
 
+          if (ValorMeta <= 0) {
+             System.out.ptintln("o valor objetivo da meta deve ser maior que zero");
+}else {
+         
+
+}
                     break;
 
                 case 4:
